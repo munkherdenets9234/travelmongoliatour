@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
 
+// Our Cloudinary account only. /_next/image is reachable without a session, so a wildcard host (or
+// a host with no path scope) turns it into an open image proxy that burns Vercel transfer quota.
+// Set CLOUDINARY_CLOUD_NAME in the Vercel project if the cloud differs from the default.
+const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME || "drttbs82q";
+
 const nextConfig: NextConfig = {
   images: {
-    // Destination/car/blog cover images are admin-managed URLs from the DigitalService
-    // API (Cloudinary today, potentially other hosts later) — allow any https host.
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com", pathname: `/${CLOUD_NAME}/**` },
+    ],
+    // Cache optimized images for 31 days so repeat views do not re-fetch the origin.
+    minimumCacheTTL: 2678400,
+    formats: ["image/webp"],
   },
   experimental: {
     serverActions: {
