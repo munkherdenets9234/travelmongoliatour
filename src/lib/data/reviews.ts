@@ -90,3 +90,80 @@ export async function getGoogleReviewLink(): Promise<string | null> {
     return null
   }
 }
+
+export interface GoogleReview {
+  authorName: string
+  authorUri?: string
+  authorPhotoUrl?: string
+  relativeTime: string
+  text: string
+  rating: number
+  publishTime?: string
+}
+
+export interface GooglePlaces {
+  placeId: string
+  name: string
+  mapsUri?: string
+  rating: number
+  userRatingCount: number
+  reviews: GoogleReview[]
+  showReviews: boolean
+}
+
+interface BackendGooglePlaces {
+  place_id?: string
+  name?: string
+  maps_uri?: string
+  rating?: number
+  user_rating_count?: number
+  reviews?: {
+    author_name?: string
+    author_uri?: string
+    author_photo_url?: string
+    relative_time?: string
+    text?: string
+    rating?: number
+    publish_time?: string
+  }[] | null
+  show_reviews?: boolean
+}
+
+// Only http(s) URLs are ever linked or loaded, whatever the upstream sends.
+function safeUrl(u: string | undefined): string | undefined {
+  return u && /^https?:\/\//i.test(u) ? u : undefined
+}
+
+// Google rating, Google reviews and place id from the backend's Places proxy, or null when it is not
+// configured (404), the lookup fails or the payload is unusable. Never throws; the API key stays server-side.
+export async function getGooglePlaces(locale: Locale): Promise<GooglePlaces | null> {
+  try {
+    const { data } = await apiGet<BackendGooglePlaces>('/reviews/google-places', { lang: locale }, { revalidate: 300 })
+    if (!data) return null
+    const showReviews = data.show_reviews === true
+    const reviews: GoogleReview[] = showReviews
+      ? (data.reviews ?? [])
+          .filter((r) => r.text?.trim())
+          .map((r) => ({
+            authorName: r.author_name ?? '',
+            authorUri: safeUrl(r.author_uri),
+            authorPhotoUrl: safeUrl(r.author_photo_url),
+            relativeTime: r.relative_time ?? '',
+            text: r.text ?? '',
+            rating: r.rating ?? 0,
+            publishTime: r.publish_time,
+          }))
+      : []
+    return {
+      placeId: data.place_id ?? '',
+      name: data.name ?? '',
+      mapsUri: safeUrl(data.maps_uri),
+      rating: data.rating ?? 0,
+      userRatingCount: data.user_rating_count ?? 0,
+      reviews,
+      showReviews: showReviews && reviews.length > 0,
+    }
+  } catch {
+    return null
+  }
+}

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
-import { getReviews, getGoogleReviewLink } from '@/lib/data/reviews'
+import { getReviews, getGoogleReviewLink, getGooglePlaces } from '@/lib/data/reviews'
 import { getAllTours } from '@/lib/data/tours'
 import { humanizeSlug } from '@/lib/format'
 import FilterChips from '@/components/ui/FilterChips'
@@ -12,6 +12,7 @@ import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
 import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
 import ReviewForm from '@/components/forms/ReviewForm'
+import GooglePlacesSection, { GoogleRatingBadge, GoogleMapBlock } from '@/components/sections/GooglePlacesSection'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -40,7 +41,12 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
   const tourSlug = one(sp.tour)
   const page = sp.page ? Math.max(1, Number(one(sp.page))) : 1
 
-  const [tours, all, googleUrl] = await Promise.all([getAllTours(locale), getReviews(locale, { pageSize: 100 }), getGoogleReviewLink()])
+  const [tours, all, googleUrl, googlePlaces] = await Promise.all([
+    getAllTours(locale),
+    getReviews(locale, { pageSize: 100 }),
+    getGoogleReviewLink(),
+    getGooglePlaces(locale),
+  ])
   const tourTitleBySlug = new Map(tours.map((t) => [t.slug, t.title]))
   const distinctTourSlugs = Array.from(new Set(all.items.map((r) => r.tourSlug).filter(Boolean)))
   const totalAll = all.items.length
@@ -88,6 +94,7 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
             </span>
           </div>
         )}
+        {googlePlaces && <GoogleRatingBadge google={googlePlaces} t={t} className="mt-6" />}
         {googleUrl && <WriteGoogleReviewButton url={googleUrl} label={t.reviews.write_google} className="mt-8" />}
       </section>
 
@@ -160,9 +167,13 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
         </div>
       )}
 
+      <GooglePlacesSection google={googlePlaces} t={t} />
+
       <section className="px-6 pb-20">
         <ReviewForm tours={tours.map((t) => ({ slug: t.slug, title: t.title }))} />
       </section>
+
+      <GoogleMapBlock google={googlePlaces} t={t} />
     </>
   )
 }

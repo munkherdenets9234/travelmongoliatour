@@ -239,6 +239,13 @@ export interface Translation {
     source_google: string
     source_other: string
     write_google: string
+    google_badge: string
+    google_badge_no_count: string
+    google_reviews_title: string
+    google_attribution: string
+    google_view_maps: string
+    google_map_heading: string
+    google_map_title: string
   }
   reviewsPage: {
     eyebrow: string

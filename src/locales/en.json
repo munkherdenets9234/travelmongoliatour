@@ -161,7 +161,14 @@
     "source_tripadvisor": "TripAdvisor",
     "source_google": "Google",
     "source_other": "Other",
-    "write_google": "Write a review on Google"
+    "write_google": "Write a review on Google",
+    "google_badge": "{rating} on Google ({count} reviews)",
+    "google_badge_no_count": "{rating} on Google",
+    "google_reviews_title": "Reviews from Google",
+    "google_attribution": "Reviews from Google",
+    "google_view_maps": "View on Google Maps",
+    "google_map_heading": "Find us on Google Maps",
+    "google_map_title": "Our location on Google Maps"
   },
   "reviewsPage": {
     "eyebrow": "Traveler reviews",

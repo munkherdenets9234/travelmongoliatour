@@ -161,7 +161,14 @@
     "source_tripadvisor": "TripAdvisor",
     "source_google": "Google",
     "source_other": "Бусад",
-    "write_google": "Google дээр сэтгэгдэл бичих"
+    "write_google": "Google дээр сэтгэгдэл бичих",
+    "google_badge": "Google дээр {rating} ({count} сэтгэгдэл)",
+    "google_badge_no_count": "Google дээр {rating}",
+    "google_reviews_title": "Google-ийн сэтгэгдлүүд",
+    "google_attribution": "Сэтгэгдлүүд Google-ээс",
+    "google_view_maps": "Google Maps дээр харах",
+    "google_map_heading": "Бидийг Google Maps дээрээс ол",
+    "google_map_title": "Google Maps дээрх манай байршил"
   },
   "reviewsPage": {
     "eyebrow": "Аялагчдын сэтгэгдэл",

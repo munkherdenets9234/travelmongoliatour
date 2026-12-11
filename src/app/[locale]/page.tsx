@@ -12,7 +12,7 @@ import GuideBanner from '@/components/tours/GuideBanner'
 import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
 import { getAllPartners } from '@/lib/data/partners'
-import { getReviewSummary, getGoogleReviewLink } from '@/lib/data/reviews'
+import { getReviewSummary, getGoogleReviewLink, getGooglePlaces } from '@/lib/data/reviews'
 import { humanizeSlug } from '@/lib/format'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
@@ -48,6 +48,7 @@ export default async function HomePage({ params }: Props) {
   })
   const reviews = summary.items
   const googleUrl = await getGoogleReviewLink()
+  const googlePlaces = await getGooglePlaces(locale)
   const latestArticles = [...articles]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3)
@@ -78,7 +79,7 @@ export default async function HomePage({ params }: Props) {
       <TripAdvisorSection t={t} />
       <MapSection tours={mapTours} />
       <WhySection t={t} />
-      <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} />
+      <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} googlePlaces={googlePlaces} />
       <PartnersSection partners={partners} />
       <QuoteSection t={t} />
       <GuideBanner locale={locale} />

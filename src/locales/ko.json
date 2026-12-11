@@ -161,7 +161,14 @@
     "source_tripadvisor": "TripAdvisor",
     "source_google": "Google",
     "source_other": "기타",
-    "write_google": "Google에 리뷰 남기기"
+    "write_google": "Google에 리뷰 남기기",
+    "google_badge": "Google 평점 {rating} (리뷰 {count}개)",
+    "google_badge_no_count": "Google 평점 {rating}",
+    "google_reviews_title": "Google 리뷰",
+    "google_attribution": "Google에서 가져온 리뷰",
+    "google_view_maps": "Google 지도에서 보기",
+    "google_map_heading": "Google 지도에서 찾아오기",
+    "google_map_title": "Google 지도의 오시는 길"
   },
   "reviewsPage": {
     "eyebrow": "여행자 후기",

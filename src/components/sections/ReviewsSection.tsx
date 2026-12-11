@@ -4,7 +4,8 @@ import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
 import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
 import type { Translation, Locale } from '@/types/i18n'
-import type { ReviewSource } from '@/lib/data/reviews'
+import { GoogleRatingBadge } from '@/components/sections/GooglePlacesSection'
+import type { ReviewSource, GooglePlaces } from '@/lib/data/reviews'
 
 export interface ReviewDisplayItem {
   id: string
@@ -23,6 +24,7 @@ export default function ReviewsSection({
   t,
   locale,
   googleUrl,
+  googlePlaces,
 }: {
   reviews: ReviewDisplayItem[]
   total: number
@@ -30,6 +32,7 @@ export default function ReviewsSection({
   t: Translation
   locale: Locale
   googleUrl?: string | null
+  googlePlaces?: GooglePlaces | null
 }) {
   const r = t.reviews
 
@@ -52,6 +55,8 @@ export default function ReviewsSection({
             </span>
           </span>
         </div>
+
+        {googlePlaces && <GoogleRatingBadge google={googlePlaces} t={t} className="mb-10" />}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
           {reviews.map((item) => (
