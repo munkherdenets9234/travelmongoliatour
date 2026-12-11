@@ -173,7 +173,7 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
         <ReviewForm tours={tours.map((t) => ({ slug: t.slug, title: t.title }))} />
       </section>
 
-      <GoogleMapBlock google={googlePlaces} t={t} />
+      <GoogleMapBlock google={googlePlaces} writeReviewUrl={googleUrl} t={t} />
     </>
   )
 }

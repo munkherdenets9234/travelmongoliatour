@@ -68,10 +68,21 @@ export default function GooglePlacesSection({ google, t }: { google: GooglePlace
 }
 
 // Embedded Google map for the place. Hidden without a place id or a browser Maps key, never a broken frame.
-export function GoogleMapBlock({ google, t }: { google: GooglePlaces | null; t: Translation }) {
+// The place id comes from the Places data, or from the write-review link when the Places API is off.
+function placeIdFromLink(url?: string | null): string {
+  if (!url) return ''
+  try {
+    return new URL(url).searchParams.get('placeid') ?? ''
+  } catch {
+    return ''
+  }
+}
+
+export function GoogleMapBlock({ google, writeReviewUrl, t }: { google: GooglePlaces | null; writeReviewUrl?: string | null; t: Translation }) {
   const key = process.env.GOOGLE_MAPS_API_KEY
-  if (!google?.placeId || !key) return null
-  const src = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&q=${encodeURIComponent(`place_id:${google.placeId}`)}`
+  const placeId = google?.placeId || placeIdFromLink(writeReviewUrl)
+  if (!placeId || !key) return null
+  const src = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&q=${encodeURIComponent(`place_id:${placeId}`)}`
   return (
     <section className="container mx-auto px-6 sm:px-14 pb-20">
       <h2 className="font-display text-2xl sm:text-3xl text-ink text-center mb-8">{t.reviews.google_map_heading}</h2>
