@@ -12,7 +12,7 @@ import GuideBanner from '@/components/tours/GuideBanner'
 import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
 import { getAllPartners } from '@/lib/data/partners'
-import { getReviewSummary, getGoogleReviewLink, getGooglePlaces } from '@/lib/data/reviews'
+import { getReviewSummary, getGoogleReviewLink, getGooglePlaces, sourceStat } from '@/lib/data/reviews'
 import { humanizeSlug } from '@/lib/format'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
@@ -79,7 +79,7 @@ export default async function HomePage({ params }: Props) {
       <TripAdvisorSection t={t} />
       <MapSection tours={mapTours} apiKey={process.env.GOOGLE_MAPS_API_KEY} />
       <WhySection t={t} />
-      <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} googlePlaces={googlePlaces} />
+      <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} googlePlaces={googlePlaces} tripadvisor={sourceStat(reviews, 'tripadvisor')} />
       <PartnersSection partners={partners} />
       <QuoteSection t={t} />
       <GuideBanner locale={locale} />

@@ -75,6 +75,13 @@ export async function getReviewSummary(locale: Locale) {
   return { items, total, average }
 }
 
+// Average and count of the reviews that came from one source, or null when there are none.
+export function sourceStat(items: Review[], source: ReviewSource): { rating: number; count: number } | null {
+  const own = items.filter((r) => r.source === source)
+  if (own.length === 0) return null
+  return { count: own.length, rating: own.reduce((sum, r) => sum + r.star, 0) / own.length }
+}
+
 export async function getAllReviews(locale: Locale): Promise<Review[]> {
   const { items } = await getReviews(locale, { pageSize: 100 })
   return items

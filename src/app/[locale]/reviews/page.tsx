@@ -3,14 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
-import { getReviews, getGoogleReviewLink, getGooglePlaces } from '@/lib/data/reviews'
+import { getReviews, getGoogleReviewLink, getGooglePlaces, sourceStat } from '@/lib/data/reviews'
 import { getAllTours } from '@/lib/data/tours'
 import { humanizeSlug } from '@/lib/format'
 import FilterChips from '@/components/ui/FilterChips'
 import StarRating from '@/components/ui/StarRating'
 import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
-import { RatingStat, GoogleMark, TripAdvisorMark } from '@/components/ui/RatingStat'
+import { RatingRow } from '@/components/ui/RatingStat'
 import ReviewForm from '@/components/forms/ReviewForm'
 import GooglePlacesSection, { GoogleMapBlock } from '@/components/sections/GooglePlacesSection'
 
@@ -50,8 +50,8 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
   const tourTitleBySlug = new Map(tours.map((t) => [t.slug, t.title]))
   const distinctTourSlugs = Array.from(new Set(all.items.map((r) => r.tourSlug).filter(Boolean)))
   const totalAll = all.items.length
-  const taItems = all.items.filter((r) => r.source === 'tripadvisor')
-  const taStat = taItems.length ? { count: taItems.length, rating: taItems.reduce((sum, r) => sum + r.star, 0) / taItems.length } : null
+  const average = totalAll ? all.items.reduce((sum, r) => sum + r.star, 0) / totalAll : 0
+  const taStat = sourceStat(all.items, 'tripadvisor')
 
   const { items, total, pageSize } = await getReviews(locale, { tour: tourSlug, page, pageSize: PAGE_SIZE })
   const reviewItems = items.map((r) => ({
@@ -84,23 +84,13 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
         <h1 className="font-display text-5xl sm:text-6xl mt-4">
           {totalAll} {r.travelers_label}, <span className="italic font-normal">{r.title_suffix}</span>
         </h1>
-        {(taStat || (googlePlaces && googlePlaces.rating > 0)) && (
-          <div className="flex justify-center items-start flex-wrap gap-x-10 gap-y-5 mt-6">
-            {taStat && (
-              <RatingStat mark={<TripAdvisorMark />} name={t.reviews.source_tripadvisor} rating={taStat.rating} count={taStat.count} countLabel={r.reviews_label} />
-            )}
-            {googlePlaces && googlePlaces.rating > 0 && (
-              <RatingStat
-                mark={<GoogleMark />}
-                name={t.reviews.source_google}
-                rating={googlePlaces.rating}
-                count={googlePlaces.userRatingCount}
-                countLabel={r.reviews_label}
-                href={googlePlaces.mapsUri}
-              />
-            )}
-          </div>
-        )}
+        <RatingRow
+          className="mt-6"
+          tripadvisor={taStat}
+          google={googlePlaces && googlePlaces.rating > 0 ? { rating: googlePlaces.rating, count: googlePlaces.userRatingCount, href: googlePlaces.mapsUri } : null}
+          fallback={{ rating: average, count: totalAll }}
+          labels={{ tripadvisor: t.reviews.source_tripadvisor, google: t.reviews.source_google, reviews: r.reviews_label }}
+        />
       </section>
 
       {distinctTourSlugs.length > 0 && (

@@ -4,7 +4,7 @@ import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
 import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
 import type { Translation, Locale } from '@/types/i18n'
-import { GoogleRatingBadge } from '@/components/sections/GooglePlacesSection'
+import { RatingRow } from '@/components/ui/RatingStat'
 import type { ReviewSource, GooglePlaces } from '@/lib/data/reviews'
 
 export interface ReviewDisplayItem {
@@ -25,6 +25,7 @@ export default function ReviewsSection({
   locale,
   googleUrl,
   googlePlaces,
+  tripadvisor,
 }: {
   reviews: ReviewDisplayItem[]
   total: number
@@ -33,6 +34,7 @@ export default function ReviewsSection({
   locale: Locale
   googleUrl?: string | null
   googlePlaces?: GooglePlaces | null
+  tripadvisor?: { rating: number; count: number } | null
 }) {
   const r = t.reviews
 
@@ -46,17 +48,13 @@ export default function ReviewsSection({
           {r.title} <span className="italic">{r.title_italic}</span>
         </h2>
 
-        <div className="flex items-baseline justify-center gap-3 mb-12">
-          <span className="text-ink font-display text-4xl">{average.toFixed(1)}</span>
-          <span className="flex flex-col items-start gap-0.5">
-            <StarRating value={average} />
-            <span className="text-muted text-[11px] font-medium tracking-[0.08em] uppercase">
-              {total} {r.reviews_label}
-            </span>
-          </span>
-        </div>
-
-        {googlePlaces && <GoogleRatingBadge google={googlePlaces} t={t} className="mb-10" />}
+        <RatingRow
+          className="mb-12"
+          tripadvisor={tripadvisor ?? null}
+          google={googlePlaces && googlePlaces.rating > 0 ? { rating: googlePlaces.rating, count: googlePlaces.userRatingCount, href: googlePlaces.mapsUri } : null}
+          fallback={{ rating: average, count: total }}
+          labels={{ tripadvisor: r.source_tripadvisor, google: r.source_google, reviews: r.reviews_label }}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
           {reviews.map((item) => (

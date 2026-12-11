@@ -10,7 +10,7 @@ export function RatingStat({
   countLabel,
   href,
 }: {
-  mark: React.ReactNode
+  mark?: React.ReactNode
   name: string
   rating: number
   count: number
@@ -19,7 +19,7 @@ export function RatingStat({
 }) {
   const body = (
     <>
-      <span aria-hidden="true" className="self-center">{mark}</span>
+      {mark && <span aria-hidden="true" className="self-center">{mark}</span>}
       <span className="font-display text-4xl">{rating.toFixed(1)}</span>
       <span className="flex flex-col items-start gap-0.5">
         <StarRating value={rating} />
@@ -64,5 +64,35 @@ export function TripAdvisorMark() {
       <circle cx="32" cy="25" r="3" fill="#000" />
       <path d="M10 17c4-4 8-5 14-5s10 1 14 5" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" />
     </svg>
+  )
+}
+
+// The rating row shown in the header of the reviews page and the home section: one block per
+// source with its logo. With neither source available it falls back to one combined block.
+export function RatingRow({
+  tripadvisor,
+  google,
+  fallback,
+  labels,
+  className,
+}: {
+  tripadvisor: { rating: number; count: number } | null
+  google: { rating: number; count: number; href?: string } | null
+  fallback: { rating: number; count: number }
+  labels: { tripadvisor: string; google: string; reviews: string }
+  className?: string
+}) {
+  const any = tripadvisor || google
+  if (!any && !(fallback.count > 0)) return null
+  return (
+    <div className={`flex justify-center items-start flex-wrap gap-x-10 gap-y-5 ${className ?? ''}`}>
+      {tripadvisor && (
+        <RatingStat mark={<TripAdvisorMark />} name={labels.tripadvisor} rating={tripadvisor.rating} count={tripadvisor.count} countLabel={labels.reviews} />
+      )}
+      {google && (
+        <RatingStat mark={<GoogleMark />} name={labels.google} rating={google.rating} count={google.count} countLabel={labels.reviews} href={google.href} />
+      )}
+      {!any && <RatingStat name="" rating={fallback.rating} count={fallback.count} countLabel={labels.reviews} />}
+    </div>
   )
 }
