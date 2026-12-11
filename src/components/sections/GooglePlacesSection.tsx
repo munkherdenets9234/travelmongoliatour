@@ -69,7 +69,7 @@ export default function GooglePlacesSection({ google, t }: { google: GooglePlace
 
 // Embedded Google map for the place. Hidden without a place id or a browser Maps key, never a broken frame.
 export function GoogleMapBlock({ google, t }: { google: GooglePlaces | null; t: Translation }) {
-  const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+  const key = process.env.GOOGLE_MAPS_API_KEY
   if (!google?.placeId || !key) return null
   const src = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(key)}&q=${encodeURIComponent(`place_id:${google.placeId}`)}`
   return (

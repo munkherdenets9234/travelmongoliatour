@@ -43,13 +43,12 @@ const MAP_STYLE = [
   { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0f0d0a' }] },
 ]
 
-export default function MapSection({ tours }: { tours: MapTour[] }) {
+export default function MapSection({ tours, apiKey }: { tours: MapTour[]; apiKey?: string }) {
   const { t, locale } = useTranslation()
   const router = useRouter()
   const m = t.map
   const [hovered, setHovered] = useState<MapDestination | null>(null)
   const mapRef = useRef<HTMLDivElement>(null)
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 
   function initMap() {
     if (!mapRef.current || !window.google) return

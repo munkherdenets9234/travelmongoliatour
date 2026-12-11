@@ -77,7 +77,7 @@ export default async function HomePage({ params }: Props) {
       <SearchBar tours={searchTours} />
       <FeaturedJourneys items={featuredItems} />
       <TripAdvisorSection t={t} />
-      <MapSection tours={mapTours} />
+      <MapSection tours={mapTours} apiKey={process.env.GOOGLE_MAPS_API_KEY} />
       <WhySection t={t} />
       <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} googlePlaces={googlePlaces} />
       <PartnersSection partners={partners} />
