@@ -156,7 +156,12 @@
     "title": "전 세계 여행자들이 신뢰하는",
     "title_italic": "하나의 몽골",
     "reviews_label": "개의 후기",
-    "cta": "모든 후기 보기"
+    "cta": "모든 후기 보기",
+    "source_website": "웹사이트",
+    "source_tripadvisor": "TripAdvisor",
+    "source_google": "Google",
+    "source_other": "기타",
+    "write_google": "Google에 리뷰 남기기"
   },
   "reviewsPage": {
     "eyebrow": "여행자 후기",
@@ -544,7 +549,11 @@
     "review_placeholder": "다른 여행자들에게 여행 경험을 들려주세요…",
     "submit": "리뷰 제출",
     "success_heading": "감사합니다!",
-    "success_message": "리뷰가 등록되었습니다."
+    "success_message": "리뷰가 등록되었습니다.",
+    "google_step_heading": "Google에도 남겨 주세요",
+    "google_step_hint": "Google 계정이 있으시다면 리뷰를 남겨 다른 여행객이 저희를 찾는 데 도움을 주세요. 작성하신 내용을 복사해 드리니 붙여넣기만 하세요.",
+    "google_copy_open": "복사하고 Google 열기",
+    "subscription_expired": "현재 후기를 제출할 수 없습니다. 후기를 제출하려면 구독을 연장해 주세요."
   },
   "tourGallery": {
     "open_preview": "사진 미리보기 열기",

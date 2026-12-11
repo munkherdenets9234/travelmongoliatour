@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from '@/hooks/useTranslation'
 import StarRatingInput from '@/components/ui/StarRatingInput'
 import { isUnavailableResponse } from '@/lib/api/guard-core.mjs'
@@ -14,8 +14,35 @@ export default function ReviewForm({ tours }: { tours: ReviewFormTourOption[] })
   const { t, locale } = useTranslation()
   const rf = t.reviewForm
   const [star, setStar] = useState(0)
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'unavailable'>('idle')
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'unavailable' | 'subscription'>('idle')
   const [starError, setStarError] = useState(false)
+  const [reviewText, setReviewText] = useState('')
+  const [googleUrl, setGoogleUrl] = useState<string | null>(null)
+
+  // Only after a successful submit: is there a Google link to offer? 404 (feature off) leaves it null.
+  useEffect(() => {
+    if (status !== 'success') return
+    let cancelled = false
+    fetch('/api/reviews/google-link')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && json && typeof json.write_review_url === 'string' && json.write_review_url) setGoogleUrl(json.write_review_url)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [status])
+
+  async function copyAndOpenGoogle() {
+    if (!googleUrl) return
+    try {
+      await navigator.clipboard.writeText(reviewText)
+    } catch {
+      // clipboard may be blocked; still open Google
+    }
+    window.open(googleUrl, '_blank', 'noopener,noreferrer')
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -26,6 +53,7 @@ export default function ReviewForm({ tours }: { tours: ReviewFormTourOption[] })
     setStarError(false)
     setStatus('submitting')
     const form = new FormData(e.currentTarget)
+    setReviewText(String(form.get('review') ?? ''))
 
     try {
       const res = await fetch('/api/reviews', {
@@ -39,6 +67,10 @@ export default function ReviewForm({ tours }: { tours: ReviewFormTourOption[] })
           locale,
         }),
       })
+      if (res.status === 402) {
+        setStatus('subscription')
+        return
+      }
       if (isUnavailableResponse(res.status)) {
         setStatus('unavailable')
         return
@@ -56,6 +88,19 @@ export default function ReviewForm({ tours }: { tours: ReviewFormTourOption[] })
         <div className="text-4xl mb-4">✓</div>
         <h2 className="font-display text-3xl mb-2">{rf.success_heading}</h2>
         <p className="text-brown">{rf.success_message}</p>
+        {googleUrl && (
+          <div className="mt-8 border-t border-tan pt-6">
+            <h3 className="font-display text-xl mb-2">{rf.google_step_heading}</h3>
+            <p className="text-brown text-sm mb-4">{rf.google_step_hint}</p>
+            <button
+              type="button"
+              onClick={copyAndOpenGoogle}
+              className="border border-olive text-olive rounded-sm px-5 py-3 text-xs font-semibold tracking-widest uppercase hover:bg-olive hover:text-cream transition-colors"
+            >
+              {rf.google_copy_open}
+            </button>
+          </div>
+        )}
       </div>
     )
   }
@@ -97,6 +142,7 @@ export default function ReviewForm({ tours }: { tours: ReviewFormTourOption[] })
       />
 
       {status === 'error' && <p className="text-xs text-red-600">{t.common.error_generic}</p>}
+      {status === 'subscription' && <p className="text-xs text-red-600">{rf.subscription_expired}</p>}
       {status === 'unavailable' && <p className="text-xs text-red-600">{t.serviceUnavailable.formMessage}</p>}
 
       <button type="submit" disabled={status === 'submitting'} className="bg-olive text-cream rounded-sm py-3.5 text-xs font-semibold tracking-widest uppercase disabled:opacity-60">

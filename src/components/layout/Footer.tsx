@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { getGoogleReviewLink } from '@/lib/data/reviews'
 import NewsletterForm from './NewsletterForm'
 import type { Translation, Locale } from '@/types/i18n'
 
-export default function Footer({ t, locale }: { t: Translation; locale: Locale }) {
+export default async function Footer({ t, locale }: { t: Translation; locale: Locale }) {
   const f = t.footer
+  const googleUrl = await getGoogleReviewLink()
 
   const exploreLinks = [
     { key: 'tours', href: `/${locale}/tours` },
@@ -50,6 +52,13 @@ export default function Footer({ t, locale }: { t: Translation; locale: Locale }
                     </Link>
                   </li>
                 ))}
+                {googleUrl && (
+                  <li>
+                    <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="text-cream/80 hover:text-cream text-sm transition-colors">
+                      {t.reviews.write_google}
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 

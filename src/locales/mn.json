@@ -156,7 +156,12 @@
     "title": "Дэлхий даяарх аялагчид",
     "title_italic": "бидэнд итгэдэг",
     "reviews_label": "сэтгэгдэл",
-    "cta": "Бүх сэтгэгдлийг үзэх"
+    "cta": "Бүх сэтгэгдлийг үзэх",
+    "source_website": "Вэбсайт",
+    "source_tripadvisor": "TripAdvisor",
+    "source_google": "Google",
+    "source_other": "Бусад",
+    "write_google": "Google дээр сэтгэгдэл бичих"
   },
   "reviewsPage": {
     "eyebrow": "Аялагчдын сэтгэгдэл",
@@ -544,7 +549,11 @@
     "review_placeholder": "Аяллынхаа тухай бусад аялагчдад хуваалцана уу…",
     "submit": "Сэтгэгдэл илгээх",
     "success_heading": "Баярлалаа!",
-    "success_message": "Таны сэтгэгдэл нийтлэгдлээ."
+    "success_message": "Таны сэтгэгдэл нийтлэгдлээ.",
+    "google_step_heading": "Google дээр бас нийтлээрэй",
+    "google_step_hint": "Google хаягтай бол таны сэтгэгдэл бусад аялагчдад биднийг олоход тусална. Бид таны бичсэн текстийг хуулж өгнө, та зүгээр л буулгахад болно.",
+    "google_copy_open": "Хуулж, Google нээх",
+    "subscription_expired": "Одоогоор сэтгэгдэл илгээх боломжгүй байна. Сэтгэгдэл илгээхийн тулд захиалгаа сунгана уу."
   },
   "tourGallery": {
     "open_preview": "Зургийг томоор харах",

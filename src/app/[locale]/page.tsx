@@ -12,7 +12,7 @@ import GuideBanner from '@/components/tours/GuideBanner'
 import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
 import { getAllPartners } from '@/lib/data/partners'
-import { getAllReviews } from '@/lib/data/reviews'
+import { getReviewSummary, getGoogleReviewLink } from '@/lib/data/reviews'
 import { humanizeSlug } from '@/lib/format'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
@@ -42,7 +42,12 @@ export default async function HomePage({ params }: Props) {
   const tours = await orEmptyOnTenantIssue(getAllTours(locale))
   const articles = await orEmptyOnTenantIssue(getAllArticles(locale))
   const partners = await orEmptyOnTenantIssue(getAllPartners(locale))
-  const reviews = await orEmptyOnTenantIssue(getAllReviews(locale))
+  const summary = await getReviewSummary(locale).catch((err) => {
+    if (isTenantLookupFailure(failureInputFromError(err))) return { items: [], total: 0, average: 0 }
+    throw err
+  })
+  const reviews = summary.items
+  const googleUrl = await getGoogleReviewLink()
   const latestArticles = [...articles]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3)
@@ -60,7 +65,9 @@ export default async function HomePage({ params }: Props) {
     customer: r.customer,
     star: r.star,
     quote: r.quote,
-    source: tourTitleBySlug.get(r.tourSlug) ?? (r.tourSlug ? humanizeSlug(r.tourSlug) : r.partner),
+    context: tourTitleBySlug.get(r.tourSlug) ?? (r.tourSlug ? humanizeSlug(r.tourSlug) : r.partner),
+    source: r.source,
+    photoUrl: r.photoUrl,
   }))
 
   return (
@@ -71,7 +78,7 @@ export default async function HomePage({ params }: Props) {
       <TripAdvisorSection t={t} />
       <MapSection tours={mapTours} />
       <WhySection t={t} />
-      <ReviewsSection reviews={reviewItems} t={t} locale={locale} />
+      <ReviewsSection reviews={reviewItems} total={summary.total} average={summary.average} t={t} locale={locale} googleUrl={googleUrl} />
       <PartnersSection partners={partners} />
       <QuoteSection t={t} />
       <GuideBanner locale={locale} />

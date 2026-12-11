@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
-import { getReviews } from '@/lib/data/reviews'
+import { getReviews, getGoogleReviewLink } from '@/lib/data/reviews'
 import { getAllTours } from '@/lib/data/tours'
 import { humanizeSlug } from '@/lib/format'
 import FilterChips from '@/components/ui/FilterChips'
 import StarRating from '@/components/ui/StarRating'
+import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
+import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
 import ReviewForm from '@/components/forms/ReviewForm'
 
 interface Props {
@@ -38,7 +40,7 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
   const tourSlug = one(sp.tour)
   const page = sp.page ? Math.max(1, Number(one(sp.page))) : 1
 
-  const [tours, all] = await Promise.all([getAllTours(locale), getReviews(locale, { pageSize: 100 })])
+  const [tours, all, googleUrl] = await Promise.all([getAllTours(locale), getReviews(locale, { pageSize: 100 }), getGoogleReviewLink()])
   const tourTitleBySlug = new Map(tours.map((t) => [t.slug, t.title]))
   const distinctTourSlugs = Array.from(new Set(all.items.map((r) => r.tourSlug).filter(Boolean)))
   const totalAll = all.items.length
@@ -50,7 +52,9 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
     customer: r.customer,
     star: r.star,
     quote: r.quote,
-    source: tourTitleBySlug.get(r.tourSlug) ?? (r.tourSlug ? humanizeSlug(r.tourSlug) : r.partner),
+    context: tourTitleBySlug.get(r.tourSlug) ?? (r.tourSlug ? humanizeSlug(r.tourSlug) : r.partner),
+    source: r.source,
+    photoUrl: r.photoUrl,
   }))
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
 
@@ -84,6 +88,7 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
             </span>
           </div>
         )}
+        {googleUrl && <WriteGoogleReviewButton url={googleUrl} label={t.reviews.write_google} className="mt-8" />}
       </section>
 
       {distinctTourSlugs.length > 0 && (
@@ -110,10 +115,19 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
               <div className="mb-3">
                 <StarRating value={item.star} />
               </div>
-              <ExpandableQuote text={item.quote} className="text-brown leading-relaxed mb-4" />
-              <div className="text-warm-gray text-[11px] font-medium tracking-[0.06em] uppercase">
-                {item.customer}
-                {item.source && <> · {item.source}</>}
+              {item.quote.trim() && (
+                <ExpandableQuote text={item.quote} className="text-brown leading-relaxed mb-4" />
+              )}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-warm-gray text-[11px] font-medium tracking-[0.06em] uppercase">
+                {item.photoUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.photoUrl} alt="" width={24} height={24} referrerPolicy="no-referrer" className="w-6 h-6 rounded-full object-cover" />
+                )}
+                <span>
+                  {item.customer}
+                  {item.context && <> · {item.context}</>}
+                </span>
+                <SourceBadge source={item.source} t={t} />
               </div>
             </div>
           ))}

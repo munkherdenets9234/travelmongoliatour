@@ -1,22 +1,39 @@
 import Link from 'next/link'
 import StarRating from '@/components/ui/StarRating'
+import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
+import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
 import type { Translation, Locale } from '@/types/i18n'
+import type { ReviewSource } from '@/lib/data/reviews'
 
 export interface ReviewDisplayItem {
   id: string
   customer: string
   star: number
   quote: string
-  source: string
+  context: string
+  source: ReviewSource
+  photoUrl?: string
 }
 
-export default function ReviewsSection({ reviews, t, locale }: { reviews: ReviewDisplayItem[]; t: Translation; locale: Locale }) {
+export default function ReviewsSection({
+  reviews,
+  total,
+  average,
+  t,
+  locale,
+  googleUrl,
+}: {
+  reviews: ReviewDisplayItem[]
+  total: number
+  average: number
+  t: Translation
+  locale: Locale
+  googleUrl?: string | null
+}) {
   const r = t.reviews
 
   if (reviews.length === 0) return null
-
-  const average = reviews.reduce((sum, item) => sum + item.star, 0) / reviews.length
 
   return (
     <section className="py-24 bg-white">
@@ -31,7 +48,7 @@ export default function ReviewsSection({ reviews, t, locale }: { reviews: Review
           <span className="flex flex-col items-start gap-0.5">
             <StarRating value={average} />
             <span className="text-muted text-[11px] font-medium tracking-[0.08em] uppercase">
-              {reviews.length} {r.reviews_label}
+              {total} {r.reviews_label}
             </span>
           </span>
         </div>
@@ -42,10 +59,19 @@ export default function ReviewsSection({ reviews, t, locale }: { reviews: Review
               <div className="mb-3">
                 <StarRating value={item.star} />
               </div>
-              <ExpandableQuote text={item.quote} className="text-muted text-sm leading-relaxed mb-4" />
-              <div className="text-warm-gray text-[11px] font-medium tracking-[0.06em] uppercase">
-                {item.customer}
-                {item.source && <> · {item.source}</>}
+              {item.quote.trim() && (
+                <ExpandableQuote text={item.quote} className="text-muted text-sm leading-relaxed mb-4" />
+              )}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-warm-gray text-[11px] font-medium tracking-[0.06em] uppercase">
+                {item.photoUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.photoUrl} alt="" width={24} height={24} referrerPolicy="no-referrer" className="w-6 h-6 rounded-full object-cover" />
+                )}
+                <span>
+                  {item.customer}
+                  {item.context && <> · {item.context}</>}
+                </span>
+                <SourceBadge source={item.source} t={t} />
               </div>
             </div>
           ))}
@@ -57,6 +83,11 @@ export default function ReviewsSection({ reviews, t, locale }: { reviews: Review
         >
           {r.cta} →
         </Link>
+        {googleUrl && (
+          <div className="mt-6">
+            <WriteGoogleReviewButton url={googleUrl} label={r.write_google} />
+          </div>
+        )}
       </div>
     </section>
   )

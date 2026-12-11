@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { apiPost } from '@/lib/api/client'
 import { guardPost, jsonError, upstreamFailure, cleanString, cleanInt, cleanChoice, GENERIC_ERRORS } from '@/lib/api/guard'
 import { locales } from '@/lib/i18n'
+import { ApiError } from '@/lib/api/client'
 
 interface ReviewResponse {
   id: string
@@ -33,6 +34,10 @@ export async function POST(request: NextRequest) {
     }, undefined, g.ip)
     return NextResponse.json({ id: data.id }, { status: 201 })
   } catch (err) {
+    // 402: the tenant's subscription has expired; the form shows a specific message.
+    if (err instanceof ApiError && err.status === 402) {
+      return jsonError(402, 'subscription_expired')
+    }
     return upstreamFailure('reviews', err)
   }
 }

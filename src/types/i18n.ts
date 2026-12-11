@@ -234,6 +234,11 @@ export interface Translation {
     title_italic: string
     reviews_label: string
     cta: string
+    source_website: string
+    source_tripadvisor: string
+    source_google: string
+    source_other: string
+    write_google: string
   }
   reviewsPage: {
     eyebrow: string
@@ -548,6 +553,10 @@ export interface Translation {
     submit: string
     success_heading: string
     success_message: string
+    google_step_heading: string
+    google_step_hint: string
+    google_copy_open: string
+    subscription_expired: string
   }
   tourGallery: {
     open_preview: string

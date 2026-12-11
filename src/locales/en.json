@@ -156,7 +156,12 @@
     "title": "Trusted by Travelers",
     "title_italic": "Worldwide",
     "reviews_label": "reviews",
-    "cta": "See All Reviews"
+    "cta": "See All Reviews",
+    "source_website": "Website",
+    "source_tripadvisor": "TripAdvisor",
+    "source_google": "Google",
+    "source_other": "Other",
+    "write_google": "Write a review on Google"
   },
   "reviewsPage": {
     "eyebrow": "Traveler reviews",
@@ -544,7 +549,11 @@
     "review_placeholder": "Tell fellow travelers about your trip…",
     "submit": "Submit review",
     "success_heading": "Thank you!",
-    "success_message": "Your review has been posted."
+    "success_message": "Your review has been posted.",
+    "google_step_heading": "Post it on Google too",
+    "google_step_hint": "If you have a Google account, your review helps other travelers find us. We copy your text so you can paste it.",
+    "google_copy_open": "Copy and open Google",
+    "subscription_expired": "Reviews cannot be submitted right now. Please extend the subscription to submit reviews."
   },
   "tourGallery": {
     "open_preview": "Open photo preview",
