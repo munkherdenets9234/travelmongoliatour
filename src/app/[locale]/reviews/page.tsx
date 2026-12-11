@@ -10,9 +10,9 @@ import FilterChips from '@/components/ui/FilterChips'
 import StarRating from '@/components/ui/StarRating'
 import SourceBadge from '@/components/ui/SourceBadge'
 import ExpandableQuote from '@/components/ui/ExpandableQuote'
-import WriteGoogleReviewButton from '@/components/ui/WriteGoogleReviewButton'
+import { RatingStat, GoogleMark, TripAdvisorMark } from '@/components/ui/RatingStat'
 import ReviewForm from '@/components/forms/ReviewForm'
-import GooglePlacesSection, { GoogleRatingBadge, GoogleMapBlock } from '@/components/sections/GooglePlacesSection'
+import GooglePlacesSection, { GoogleMapBlock } from '@/components/sections/GooglePlacesSection'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -50,7 +50,8 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
   const tourTitleBySlug = new Map(tours.map((t) => [t.slug, t.title]))
   const distinctTourSlugs = Array.from(new Set(all.items.map((r) => r.tourSlug).filter(Boolean)))
   const totalAll = all.items.length
-  const average = totalAll ? all.items.reduce((sum, r) => sum + r.star, 0) / totalAll : 0
+  const taItems = all.items.filter((r) => r.source === 'tripadvisor')
+  const taStat = taItems.length ? { count: taItems.length, rating: taItems.reduce((sum, r) => sum + r.star, 0) / taItems.length } : null
 
   const { items, total, pageSize } = await getReviews(locale, { tour: tourSlug, page, pageSize: PAGE_SIZE })
   const reviewItems = items.map((r) => ({
@@ -83,19 +84,23 @@ export default async function ReviewsPage({ params, searchParams }: Props) {
         <h1 className="font-display text-5xl sm:text-6xl mt-4">
           {totalAll} {r.travelers_label}, <span className="italic font-normal">{r.title_suffix}</span>
         </h1>
-        {totalAll > 0 && (
-          <div className="flex justify-center items-baseline gap-3 mt-6">
-            <span className="font-display text-4xl">{average.toFixed(1)}</span>
-            <span className="flex flex-col items-start gap-0.5">
-              <StarRating value={average} />
-              <span className="text-muted text-[11px] font-medium tracking-[0.08em] uppercase">
-                {totalAll} {r.reviews_label}
-              </span>
-            </span>
+        {(taStat || (googlePlaces && googlePlaces.rating > 0)) && (
+          <div className="flex justify-center items-start flex-wrap gap-x-10 gap-y-5 mt-6">
+            {taStat && (
+              <RatingStat mark={<TripAdvisorMark />} name={t.reviews.source_tripadvisor} rating={taStat.rating} count={taStat.count} countLabel={r.reviews_label} />
+            )}
+            {googlePlaces && googlePlaces.rating > 0 && (
+              <RatingStat
+                mark={<GoogleMark />}
+                name={t.reviews.source_google}
+                rating={googlePlaces.rating}
+                count={googlePlaces.userRatingCount}
+                countLabel={r.reviews_label}
+                href={googlePlaces.mapsUri}
+              />
+            )}
           </div>
         )}
-        {googlePlaces && <GoogleRatingBadge google={googlePlaces} t={t} className="mt-6" />}
-        {googleUrl && <WriteGoogleReviewButton url={googleUrl} label={t.reviews.write_google} className="mt-8" />}
       </section>
 
       {distinctTourSlugs.length > 0 && (
