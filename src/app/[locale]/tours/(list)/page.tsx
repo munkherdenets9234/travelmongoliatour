@@ -9,6 +9,7 @@ import FilterChips from '@/components/ui/FilterChips'
 import GuideBanner from '@/components/tours/GuideBanner'
 import { notFound } from 'next/navigation'
 import { pageAlternates } from '@/lib/seo'
+import { CATEGORY_SLUGS } from '@/lib/data/categories'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -85,6 +86,16 @@ export default async function ToursPage({ params, searchParams }: Props) {
           <p className="text-cream/85 mt-4 max-w-md">{t.hero_subtext}</p>
         </div>
       </section>
+
+      {/* CATEGORY PAGES */}
+      <nav aria-label={tr.categoryPages.browse} className="flex flex-wrap items-center gap-2 container mx-auto px-6 sm:px-14 pt-6">
+        <span className="text-[10px] font-semibold tracking-widest uppercase text-warm-gray mr-1">{tr.categoryPages.browse}</span>
+        {CATEGORY_SLUGS.map((slug) => (
+          <Link key={slug} href={`${base}/category/${slug}`} className="text-xs font-medium px-3 py-2 rounded border border-border-strong text-brown hover:border-ink">
+            {tr.categoryPages.items[slug].chip}
+          </Link>
+        ))}
+      </nav>
 
       {/* CONTROL BAR */}
       <div className="flex flex-wrap items-center justify-between gap-4 container mx-auto px-6 sm:px-14 pt-6">

@@ -262,6 +262,38 @@
     "best_season_label": "Best season",
     "difficulty_label": "Difficulty"
   },
+  "categoryPages": {
+    "all_tours": "All tours",
+    "related_reading": "Related reading",
+    "browse": "Browse by theme",
+    "items": {
+      "gobi": {
+        "chip": "Gobi Tours",
+        "title": "Gobi Desert Tours",
+        "intro": "Sand dunes, red cliffs and narrow ice canyons. Our Gobi journeys cross open country by road, with nights in ger camps and, on some routes, with nomadic families. Choose a short route or combine the Gobi with central and northern Mongolia."
+      },
+      "khovsgol-reindeer": {
+        "chip": "Khövsgöl & Reindeer",
+        "title": "Lake Khövsgöl and Reindeer Tours",
+        "intro": "Travel north to forest, mountains and one of the largest freshwater lakes in Mongolia. Some journeys continue into the taiga to meet the reindeer herders. You can go in the green months or across the snow in winter."
+      },
+      "horse-trekking": {
+        "chip": "Horse Trekking",
+        "title": "Horse Trekking in Mongolia",
+        "intro": "Mongolia is a country best seen from the saddle. These journeys include riding, from a single day near Ulaanbaatar to longer treks through lake and forest country. Tell us your riding experience when you ask."
+      },
+      "naadam": {
+        "chip": "Naadam",
+        "title": "Naadam Festival Tours",
+        "intro": "Naadam brings wrestling, horse racing and archery together every July. The national celebration in Ulaanbaatar begins on 11 July, so plan and book early."
+      },
+      "day-tours": {
+        "chip": "Day Tours",
+        "title": "Day Tours from Ulaanbaatar",
+        "intro": "Short on time? These one-day trips leave from Ulaanbaatar for monasteries, national parks and city sights, and return the same day."
+      }
+    }
+  },
   "toursPage": {
     "meta_title": "Our Tours — E & S Discovery Mongolia",
     "meta_description": "Small-group and private expeditions across Mongolia, shaped by the land and the people who know it best.",

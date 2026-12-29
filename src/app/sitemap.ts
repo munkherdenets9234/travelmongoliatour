@@ -3,6 +3,7 @@ import { locales, siteUrl, defaultLocale } from '@/lib/i18n'
 import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
 import { getAllPartners } from '@/lib/data/partners'
+import { CATEGORY_SLUGS } from '@/lib/data/categories'
 
 const STATIC_ROUTES = [
   '',
@@ -19,6 +20,7 @@ const STATIC_ROUTES = [
   '/partners',
   '/careers',
   '/careers/guide',
+  ...CATEGORY_SLUGS.map((slug) => `/tours/category/${slug}`),
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

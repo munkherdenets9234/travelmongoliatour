@@ -306,6 +306,12 @@ export interface Translation {
     best_season_label: string
     difficulty_label: string
   }
+  categoryPages: {
+    all_tours: string
+    related_reading: string
+    browse: string
+    items: Record<'gobi' | 'khovsgol-reindeer' | 'horse-trekking' | 'naadam' | 'day-tours', { chip: string; title: string; intro: string }>
+  }
   toursPage: {
     meta_title: string
     meta_description: string
