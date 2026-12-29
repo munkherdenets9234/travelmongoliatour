@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import { getAllPartners } from '@/lib/data/partners'
+import { pageAlternates } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: 'Our Partners — E & S Discovery Mongolia',
     description: 'Trusted local partners who make every journey safer and more comfortable.',
-    alternates: { canonical: `/${locale}/partners` },
+    alternates: pageAlternates(locale, '/partners'),
   }
 }
 

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import { SectionNav } from '@/components/ui/SectionNav'
+import { pageAlternates } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.meta_title,
     description: t.meta_description,
-    alternates: { canonical: `/${locale}/about-mongolia` },
+    alternates: pageAlternates(locale, '/about-mongolia'),
   }
 }
 

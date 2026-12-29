@@ -13,6 +13,7 @@ import ExpandableQuote from '@/components/ui/ExpandableQuote'
 import { RatingRow } from '@/components/ui/RatingStat'
 import ReviewForm from '@/components/forms/ReviewForm'
 import GooglePlacesSection, { GoogleMapBlock } from '@/components/sections/GooglePlacesSection'
+import { pageAlternates } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: 'Traveler Reviews — E & S Discovery Mongolia',
     description: 'Real traveler reviews from journeys across Mongolia.',
-    alternates: { canonical: `/${locale}/reviews` },
+    alternates: pageAlternates(locale, '/reviews'),
   }
 }
 

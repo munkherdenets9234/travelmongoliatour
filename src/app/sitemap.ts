@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { locales, siteUrl, defaultLocale } from '@/lib/i18n'
 import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
+import { getAllPartners } from '@/lib/data/partners'
 
 const STATIC_ROUTES = [
   '',
@@ -14,16 +15,24 @@ const STATIC_ROUTES = [
   '/about-mongolia',
   '/about',
   '/contact',
+  '/reviews',
+  '/partners',
   '/careers',
   '/careers/guide',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [tours, articles] = await Promise.all([getAllTours(defaultLocale), getAllArticles(defaultLocale)])
+  const [tours, articles, partners] = await Promise.all([
+    getAllTours(defaultLocale),
+    getAllArticles(defaultLocale),
+    // Partners are optional: the sitemap must still build without them.
+    getAllPartners(defaultLocale).catch(() => []),
+  ])
 
   const routes: { path: string; lastModified?: Date }[] = [
     ...STATIC_ROUTES.map((path) => ({ path })),
     ...tours.map((t) => ({ path: `/tours/${t.slug}` })),
+    ...partners.map((p) => ({ path: `/partners/${p.slug}` })),
     ...articles.map((a) => {
       // An article with a missing or malformed date must not break the build:
       // Date#toISOString throws on an invalid Date.

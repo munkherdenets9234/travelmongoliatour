@@ -37,14 +37,6 @@ export default function JourneyCard({ item, daysLabel, price, href }: Props) {
 
         {/* Content */}
         <div className="absolute bottom-0 left-0 right-0 p-6">
-          <div className="flex items-center gap-1 mb-2">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <svg key={i} width="10" height="10" viewBox="0 0 10 10" fill="currentColor" className="text-gold">
-                <path d="M5 0l1.22 3.76H10L6.9 6.09 8.09 9.85 5 7.52 1.91 9.85 3.1 6.09 0 3.76h3.78z" />
-              </svg>
-            ))}
-            <span className="text-cream/80 text-[10px] ml-1">{item.rating.toFixed(1)}</span>
-          </div>
           <h3 className="text-cream text-xl font-display font-semibold mb-1">{item.title}</h3>
           <p className="text-cream/70 text-sm mb-4 leading-relaxed line-clamp-3 whitespace-pre-line">{item.description}</p>
           <div className="flex items-center justify-between">

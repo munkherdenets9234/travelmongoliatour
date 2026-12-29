@@ -56,7 +56,6 @@ export interface Tour {
   price: number
   /** All group-size price tiers, sorted by min people ascending. `price` above is the cheapest of these. */
   prices: TourPriceTier[]
-  rating: number
   maxTravellers: number
   image: string
   gallery: string[]
@@ -134,8 +133,6 @@ function mapDestinationToTour(d: Destination): Tour {
     .map((p) => ({ minPeople: p.min_people, maxPeople: p.max_people, priceUsd: p.price_usd }))
     .sort((a, b) => a.minPeople - b.minPeople)
 
-  // rating and guide have no backend field yet — static placeholders until the
-  // Destination model grows one.
   const goodToKnow = {
     bestSeason: d.best_seasons?.length ? d.best_seasons.join('–') : undefined,
     difficulty: d.difficulty || undefined,
@@ -154,7 +151,6 @@ function mapDestinationToTour(d: Destination): Tour {
     nights: Math.max(0, d.duration_days - 1),
     price: cheapest,
     prices,
-    rating: 4.8,
     maxTravellers: d.group_size?.max ?? 0,
     image: d.cover_image?.url ?? '',
     gallery: d.images?.map((img) => img.url) ?? [],
@@ -220,7 +216,6 @@ export async function getTours(locale: Locale, filters: TourFilters = {}) {
   if (filters.sort === 'price-low') results.sort((a, b) => a.price - b.price)
   else if (filters.sort === 'price-high') results.sort((a, b) => b.price - a.price)
   else if (filters.sort === 'duration') results.sort((a, b) => a.days - b.days)
-  else results.sort((a, b) => b.rating - a.rating)
 
   const total = results.length
   const pageSize = filters.pageSize ?? 12

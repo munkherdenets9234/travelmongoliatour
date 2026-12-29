@@ -8,6 +8,7 @@ import { getAllPartners, getPartnerBySlug } from '@/lib/data/partners'
 import { getReviews } from '@/lib/data/reviews'
 import { getAllTours } from '@/lib/data/tours'
 import StarRating from '@/components/ui/StarRating'
+import { pageAlternates, pageTitle, metaDescription } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -19,11 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const partner = await getPartnerBySlug(slug, locale)
   if (!partner) return {}
 
+  const description = metaDescription(partner.description)
+
   return {
-    title: `${partner.name} — E & S Discovery Mongolia Partners`,
-    description: partner.description,
-    alternates: { canonical: `/${locale}/partners/${slug}` },
-    openGraph: { title: partner.name, description: partner.description, images: partner.image ? [partner.image] : undefined },
+    title: pageTitle(partner.name),
+    description,
+    alternates: pageAlternates(locale, `/partners/${slug}`),
+    openGraph: { title: partner.name, description, images: partner.image ? [partner.image] : undefined },
   }
 }
 

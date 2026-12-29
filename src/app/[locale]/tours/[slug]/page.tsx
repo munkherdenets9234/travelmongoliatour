@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getTourBySlug, getRelatedTours } from '@/lib/data/tours'
 import { isValidLocale, siteUrl } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
-import { tourSchema, breadcrumbSchema } from '@/lib/seo'
+import { tourSchema, breadcrumbSchema, pageAlternates, pageTitle, metaDescription } from '@/lib/seo'
 import JourneyCard from '@/components/ui/JourneyCard'
 import TourGallery from '@/components/ui/TourGallery'
 
@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tour = await getTourBySlug(slug, locale)
   if (!tour) return {}
 
-  const metaDescription = tour.summary.replace(/\n+/g, ' ')
+  const description = metaDescription(tour.summary)
 
   return {
-    title: `${tour.title} — E & S Discovery Mongolia`,
-    description: metaDescription,
-    alternates: { canonical: `/${locale}/tours/${slug}` },
-    openGraph: { title: tour.title, description: metaDescription, images: tour.image ? [tour.image] : undefined },
+    title: pageTitle(tour.title),
+    description,
+    alternates: pageAlternates(locale, `/tours/${slug}`),
+    openGraph: { title: tour.title, description, images: tour.image ? [tour.image] : undefined },
   }
 }
 
@@ -66,11 +66,13 @@ export default async function TourDetailPage({ params }: Props) {
           <div>
             <h1 className="font-display text-4xl sm:text-5xl">{tour.title}</h1>
             <div className="flex items-center gap-4 mt-3 text-sm text-brown flex-wrap">
-              <span className="text-gold tracking-wide">{'★'.repeat(5)} {tour.rating.toFixed(1)}</span>
-              <span className="text-border-strong">|</span>
               <span>{tour.days} {td.days_label} · {tour.nights} {td.nights_label}</span>
-              <span className="text-border-strong">|</span>
-              <span>{td.max_travellers} {tour.maxTravellers} {td.traveller_plural}</span>
+              {tour.maxTravellers > 0 && (
+                <>
+                  <span className="text-border-strong">|</span>
+                  <span>{td.max_travellers} {tour.maxTravellers} {td.traveller_plural}</span>
+                </>
+              )}
             </div>
           </div>
           <div className="flex gap-3">
@@ -239,7 +241,7 @@ export default async function TourDetailPage({ params }: Props) {
           {related.map((rt) => (
             <JourneyCard
               key={rt.slug}
-              item={{ id: rt.slug, days: rt.days, title: rt.title, description: rt.summary, badge: `${rt.region} · ${rt.type}`, rating: rt.rating, image: rt.image }}
+              item={{ id: rt.slug, days: rt.days, title: rt.title, description: rt.summary, badge: `${rt.region} · ${rt.type}`, image: rt.image }}
               daysLabel={t.journeys.days_label}
               price={`$${rt.price.toLocaleString()}`}
               href={`/${locale}/tours/${rt.slug}`}

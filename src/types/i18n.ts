@@ -20,7 +20,6 @@ export interface JourneyItem {
   title: string
   description: string
   badge: string
-  rating: number
   image: string
 }
 

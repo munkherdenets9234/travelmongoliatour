@@ -9,6 +9,7 @@ import { pickMode, supportsMode } from '@/lib/rentals/availability.mjs'
 import FilterChips from '@/components/ui/FilterChips'
 import CarCard from '@/components/rentals/CarCard'
 import CarSearchRail from '@/components/rentals/CarSearchRail'
+import { pageAlternates } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.meta_title,
     description: t.meta_description,
-    alternates: { canonical: `/${locale}/rent-a-car` },
+    alternates: pageAlternates(locale, '/rent-a-car'),
   }
 }
 

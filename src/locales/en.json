@@ -273,7 +273,7 @@
     "duration_chips": ["1–5 days", "6–10 days", "11 days +"],
     "region_chips": ["Gobi", "Central", "North", "West"],
     "type_chips": ["Cultural", "Adventure", "Festival", "Group"],
-    "sort_chips": ["Top rated", "Price: low to high", "Price: high to low", "Duration"],
+    "sort_chips": ["Recommended", "Price: low to high", "Price: high to low", "Duration"],
     "filters": "Filters",
     "clear_all": "Clear all",
     "duration": "Duration",

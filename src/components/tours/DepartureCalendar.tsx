@@ -188,7 +188,7 @@ export default function DepartureCalendar({ locale, initialYear, initialMonth, i
                         </div>
                         <div className="font-display text-xl font-semibold mt-2">{d.tour.title}</div>
                         <div className="text-xs text-brown mt-1">
-                          {d.tour.days} {dc.days_label} · {dc.small_group_of} {d.tour.maxTravellers} · {dc.english_speaking_guide}
+                          {d.tour.days} {dc.days_label} · {d.tour.maxTravellers > 0 ? `${dc.small_group_of} ${d.tour.maxTravellers} · ` : ''}{dc.english_speaking_guide}
                         </div>
                         <div className="flex items-baseline gap-2 my-3.5">
                           <span className="text-xs text-warm-gray">{dc.from}</span>

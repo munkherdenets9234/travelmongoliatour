@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import ContactForm from '@/components/forms/ContactForm'
+import { pageAlternates } from '@/lib/seo'
 
 const OFFICE_ADDRESS = 'Seoul Street, Ulaanbaatar, Mongolia'
 const OFFICE_ICONS = ['☎', '✉', '💬', '◎']
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.meta_title,
     description: t.meta_description,
-    alternates: { canonical: `/${locale}/contact` },
+    alternates: pageAlternates(locale, '/contact'),
   }
 }
 

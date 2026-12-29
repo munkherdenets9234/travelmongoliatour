@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import GuideApplicationForm from '@/components/forms/GuideApplicationForm'
+import { pageAlternates } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.form.meta.title,
     description: t.form.meta.description,
-    alternates: { canonical: `/${locale}/careers/guide` },
+    alternates: pageAlternates(locale, '/careers/guide'),
   }
 }
 

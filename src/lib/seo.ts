@@ -1,5 +1,35 @@
-import { siteUrl } from './i18n'
+import { siteUrl, locales, defaultLocale } from './i18n'
 import type { Tour } from './data/tours'
+
+// A page's own `alternates` replaces the layout's whole object, so every page has to state its
+// language versions along with its canonical URL.
+export function pageAlternates(locale: string, path: string, query = '') {
+  const url = (l: string) => `/${l}${path}${query}`
+  return {
+    canonical: url(locale),
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [l, url(l)])),
+      'x-default': url(defaultLocale),
+    },
+  }
+}
+
+const TITLE_MAX = 60
+const DESCRIPTION_MAX = 155
+
+// Adds the brand only when the result still fits in a search result line.
+export function pageTitle(title: string) {
+  const full = `${title} | E & S Discovery`
+  return full.length <= TITLE_MAX ? full : title
+}
+
+export function metaDescription(text: string | undefined) {
+  const flat = (text ?? '').replace(/\s+/g, ' ').trim()
+  if (flat.length <= DESCRIPTION_MAX) return flat
+  const cut = flat.slice(0, DESCRIPTION_MAX - 1)
+  const space = cut.lastIndexOf(' ')
+  return `${(space > DESCRIPTION_MAX / 2 ? cut.slice(0, space) : cut).replace(/[\s,.;:—–-]+$/, '')}…`
+}
 
 export function organizationSchema() {
   return {

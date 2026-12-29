@@ -79,7 +79,7 @@ export default function TourGallery({ images, title }: { images: string[]; title
                 i === active ? 'border-olive' : 'border-transparent'
               }`}
             >
-              <Image src={src} alt="" fill className="object-cover" />
+              <Image src={src} alt={`${title} photo ${i + 1}`} fill className="object-cover" />
             </button>
           ))}
         </div>
