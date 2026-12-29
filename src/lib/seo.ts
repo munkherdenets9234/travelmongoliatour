@@ -10,7 +10,7 @@ export function organizationSchema() {
     logo: `${siteUrl}/images/logo.png`,
     image: `${siteUrl}/images/logo.png`,
     description:
-      'Mongolian-owned and staffed tour operator running small-group and tailor-made journeys across Mongolia since 2009.',
+      'Mongolian-owned and staffed tour operator running small-group and tailor-made journeys across Mongolia since 2017.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Seoul Street',

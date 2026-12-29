@@ -384,7 +384,7 @@
     "since_year": 2017,
     "heading_prefix": "A local team,",
     "heading_italic": "born on the steppe",
-    "body1": "We started with one Land Cruiser and a belief that the best way to see Mongolia is with the people who call it home. Fifteen years later we're a team of forty guides, drivers and travel designers — all Mongolian-born, all still a little in love with the horizon.",
+    "body1": "We started in 2017 with one Land Cruiser and a belief that the best way to see Mongolia is with the people who call it home. Today we're a team of forty guides, drivers and travel designers — all Mongolian-born, all still a little in love with the horizon.",
     "body2": "Every journey we build supports the herder families and camps we've worked with for years.",
     "stats": [
       { "key": "years_guiding", "value": "15+", "label": "Years guiding" },
@@ -400,7 +400,7 @@
       { "title": "Light on the land", "text": "Low-impact camps and a commitment to leaving the steppe as we found it." }
     ],
     "credentials_heading": "Trusted & certified",
-    "credentials": ["Mongolia Tourism", "ASTA member", "Travellers' Choice", "Eco-certified"]
+    "credentials": ["Mongolia Tourism", "ASTA member", "Eco-certified"]
   },
   "aboutMongolia": {
     "meta_title": "About Mongolia — Land of the Eternal Blue Sky — E & S Discovery Mongolia",
