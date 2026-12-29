@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from '@/hooks/useTranslation'
 import { locales } from '@/lib/i18n'
+import { isHomePath } from '@/lib/home-path.mjs'
 import type { Locale } from '@/types/i18n'
 import { usePathname, useRouter } from 'next/navigation'
 
@@ -20,7 +21,7 @@ export default function Header() {
   const pathname = usePathname()
   const router = useRouter()
 
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`
+  const isHome = isHomePath(pathname, locale)
   const overlay = isHome && !scrolled
 
   useEffect(() => {
