@@ -3,6 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getArticleBySlug, getRelatedArticles } from '@/lib/data/journal'
+import { getAllTours } from '@/lib/data/tours'
+import { toursForArticle } from '@/lib/data/article-tours.mjs'
 import { isValidLocale, intlLocale } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import ArticleCard from '@/components/ui/ArticleCard'
@@ -35,6 +37,8 @@ export default async function JournalPostPage({ params }: Props) {
   const article = await getArticleBySlug(slug, locale)
   if (!article) notFound()
   const related = await getRelatedArticles(slug, locale)
+  // Extra links: the article must still render without them.
+  const tours = toursForArticle(slug, await getAllTours(locale).catch(() => []))
   const t = await getTranslation(locale)
   const jd = t.journalDetail
   const published = new Date(article.date)
@@ -92,6 +96,19 @@ export default async function JournalPostPage({ params }: Props) {
           </span>
         ))}
       </div>
+
+      {/* TOURS IN THIS ARTICLE */}
+      {tours.length > 0 && (
+        <ul className="max-w-[660px] mx-auto px-6 pb-10 flex flex-col gap-2">
+          {tours.map((tour) => (
+            <li key={tour.slug}>
+              <Link href={`/${locale}/tours/${tour.slug}`} className="text-olive underline underline-offset-4">
+                {tour.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* RELATED-TOURS CTA */}
       <section className="bg-olive text-cream container mx-auto px-6 sm:px-14 py-12 flex flex-wrap items-center justify-between gap-6">

@@ -4,6 +4,7 @@ import { getAllTours } from '@/lib/data/tours'
 import { getAllArticles } from '@/lib/data/journal'
 import { getAllPartners } from '@/lib/data/partners'
 import { CATEGORY_SLUGS } from '@/lib/data/categories'
+import { translatedLocales } from '@/lib/tour-locales.mjs'
 
 const STATIC_ROUTES = [
   '',
@@ -24,16 +25,25 @@ const STATIC_ROUTES = [
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [tours, articles, partners] = await Promise.all([
+  const [tours, mnTours, koTours, articles, partners] = await Promise.all([
     getAllTours(defaultLocale),
+    getAllTours('mn'),
+    getAllTours('ko'),
     getAllArticles(defaultLocale),
     // Partners are optional: the sitemap must still build without them.
     getAllPartners(defaultLocale).catch(() => []),
   ])
 
-  const routes: { path: string; lastModified?: Date }[] = [
+  const summaries = (list: typeof tours) => new Map(list.map((t) => [t.slug, t.summary]))
+  const mn = summaries(mnTours)
+  const ko = summaries(koTours)
+
+  const routes: { path: string; lastModified?: Date; available?: readonly string[] }[] = [
     ...STATIC_ROUTES.map((path) => ({ path })),
-    ...tours.map((t) => ({ path: `/tours/${t.slug}` })),
+    ...tours.map((t) => ({
+      path: `/tours/${t.slug}`,
+      available: translatedLocales({ en: t.summary, mn: mn.get(t.slug), ko: ko.get(t.slug) }),
+    })),
     ...partners.map((p) => ({ path: `/partners/${p.slug}` })),
     ...articles.map((a) => {
       // An article with a missing or malformed date must not break the build:
@@ -47,9 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   const entries: MetadataRoute.Sitemap = []
-  for (const { path, lastModified } of routes) {
-    const languages = Object.fromEntries(locales.map((locale) => [locale, `${siteUrl}/${locale}${path}`]))
-    for (const locale of locales) {
+  for (const { path, lastModified, available = locales } of routes) {
+    const languages = Object.fromEntries(available.map((locale) => [locale, `${siteUrl}/${locale}${path}`]))
+    for (const locale of available) {
       entries.push({
         url: `${siteUrl}/${locale}${path}`,
         ...(lastModified ? { lastModified } : {}),

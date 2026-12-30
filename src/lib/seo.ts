@@ -1,14 +1,16 @@
 import { siteUrl, locales, defaultLocale } from './i18n'
 import type { Tour } from './data/tours'
+import { indexedLocale } from './tour-locales.mjs'
 
 // A page's own `alternates` replaces the layout's whole object, so every page has to state its
 // language versions along with its canonical URL.
-export function pageAlternates(locale: string, path: string, query = '') {
+// `available` lists the languages the page really has; any other language points to English.
+export function pageAlternates(locale: string, path: string, query = '', available: readonly string[] = locales) {
   const url = (l: string) => `/${l}${path}${query}`
   return {
-    canonical: url(locale),
+    canonical: url(indexedLocale(locale, available)),
     languages: {
-      ...Object.fromEntries(locales.map((l) => [l, url(l)])),
+      ...Object.fromEntries(available.map((l) => [l, url(l)])),
       'x-default': url(defaultLocale),
     },
   }

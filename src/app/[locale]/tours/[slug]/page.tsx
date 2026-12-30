@@ -5,12 +5,18 @@ import { getTourBySlug, getRelatedTours } from '@/lib/data/tours'
 import { isValidLocale, siteUrl } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
 import { tourFaqs } from '@/lib/tour-faqs.mjs'
+import { indexedLocale, translatedLocales } from '@/lib/tour-locales.mjs'
 import { tourSchema, breadcrumbSchema, pageAlternates, pageTitle, metaDescription } from '@/lib/seo'
 import JourneyCard from '@/components/ui/JourneyCard'
 import TourGallery from '@/components/ui/TourGallery'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
+}
+
+async function tourLocales(slug: string) {
+  const [en, mn, ko] = await Promise.all((['en', 'mn', 'ko'] as const).map((l) => getTourBySlug(slug, l)))
+  return translatedLocales({ en: en?.summary, mn: mn?.summary, ko: ko?.summary })
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,11 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!tour) return {}
 
   const description = metaDescription(tour.summary)
+  const available = await tourLocales(slug)
 
   return {
     title: pageTitle(tour.title),
     description,
-    alternates: pageAlternates(locale, `/tours/${slug}`),
+    alternates: pageAlternates(locale, `/tours/${slug}`, '', available),
     openGraph: { title: tour.title, description, images: tour.image ? [tour.image] : undefined },
   }
 }
@@ -39,6 +46,9 @@ export default async function TourDetailPage({ params }: Props) {
   const t = await getTranslation(locale)
   const td = t.tourDetail
 
+  // Structured data names the same address as the canonical link.
+  const indexed = indexedLocale(locale, await tourLocales(slug))
+
   const faqs = tourFaqs(td.faq_general, tour.faqs)
 
   const goodToKnow = [
@@ -50,12 +60,12 @@ export default async function TourDetailPage({ params }: Props) {
 
   const breadcrumb = breadcrumbSchema([
     { name: 'Tours', url: `${siteUrl}/${locale}/tours` },
-    { name: tour.title, url: `${siteUrl}/${locale}/tours/${tour.slug}` },
+    { name: tour.title, url: `${siteUrl}/${indexed}/tours/${tour.slug}` },
   ])
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tourSchema(tour, locale)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tourSchema(tour, indexed)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
       {/* BREADCRUMB + TITLE */}
