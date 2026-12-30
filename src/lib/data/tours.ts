@@ -1,6 +1,7 @@
 // Backed by the DigitalService API's `/destinations` resource — see src/lib/api/client.ts.
 import { apiGet, ApiError } from '@/lib/api/client'
 import type { Locale } from '@/types/i18n'
+import type { Faq } from '@/lib/tour-faqs.mjs'
 
 // `overview` is authored as HTML in the admin's rich text editor. `description` keeps the
 // full HTML for the tour detail page; `summary` is a flattened, line-clamped preview for
@@ -75,6 +76,8 @@ export interface Tour {
   itinerary: TourItinerary[]
   inclusions: TourInclusion[]
   exclusions: string[]
+  /** This tour's own questions, plain text. The general ones are in the site texts. */
+  faqs: Faq[]
   guide: { name: string; note: string }
   departures: { date: string; available: boolean }[]
 }
@@ -116,6 +119,7 @@ interface Destination {
   inclusions: string[]
   exclusions: string[]
   itinerary: BackendItineraryDay[]
+  faqs?: Faq[] | null
   accommodation: string
   meal_plan: string
   difficulty: string
@@ -170,6 +174,7 @@ function mapDestinationToTour(d: Destination): Tour {
     })),
     inclusions: (d.inclusions ?? []).map((title) => ({ title, description: '' })),
     exclusions: d.exclusions ?? [],
+    faqs: d.faqs ?? [],
     guide: { name: 'Your local guide', note: 'Assigned on booking' },
     departures: (d.departures ?? []).map((dep) => ({ date: dep.start_date.slice(0, 10), available: dep.available })),
   }

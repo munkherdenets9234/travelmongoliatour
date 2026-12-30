@@ -260,7 +260,13 @@
     "you_may_also_like": "You may also like",
     "view_all_tours": "View all tours →",
     "best_season_label": "Best season",
-    "difficulty_label": "Difficulty"
+    "difficulty_label": "Difficulty",
+    "questions_and_answers": "Questions and answers",
+    "faq_general": [
+      { "question": "What does it cost?", "answer": "From $120 per person per day. This page shows the full price per person." },
+      { "question": "How large are the groups?", "answer": "Up to 20 people. If this page shows a smaller limit, that limit applies." },
+      { "question": "Is there a guide?", "answer": "Yes. An English-speaking guide and a driver travel with you." }
+    ]
   },
   "categoryPages": {
     "all_tours": "All tours",

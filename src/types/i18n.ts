@@ -305,6 +305,8 @@ export interface Translation {
     view_all_tours: string
     best_season_label: string
     difficulty_label: string
+    questions_and_answers: string
+    faq_general: { question: string; answer: string }[]
   }
   categoryPages: {
     all_tours: string

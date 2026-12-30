@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getTourBySlug, getRelatedTours } from '@/lib/data/tours'
 import { isValidLocale, siteUrl } from '@/lib/i18n'
 import { getTranslation } from '@/lib/translations/server'
+import { tourFaqs } from '@/lib/tour-faqs.mjs'
 import { tourSchema, breadcrumbSchema, pageAlternates, pageTitle, metaDescription } from '@/lib/seo'
 import JourneyCard from '@/components/ui/JourneyCard'
 import TourGallery from '@/components/ui/TourGallery'
@@ -37,6 +38,8 @@ export default async function TourDetailPage({ params }: Props) {
   const related = await getRelatedTours(slug, locale)
   const t = await getTranslation(locale)
   const td = t.tourDetail
+
+  const faqs = tourFaqs(td.faq_general, tour.faqs)
 
   const goodToKnow = [
     tour.goodToKnow.bestSeason ? `${td.best_season_label} · ${tour.goodToKnow.bestSeason}` : undefined,
@@ -227,6 +230,22 @@ export default async function TourDetailPage({ params }: Props) {
             ))}
           </div>
         </div>
+      )}
+
+      {/* QUESTIONS AND ANSWERS */}
+      {faqs.length > 0 && (
+        <section aria-labelledby="tour-faqs" className="container mx-auto px-6 sm:px-14 pb-10">
+          <div className="h-px bg-border mb-7" />
+          <h2 id="tour-faqs" className="font-display text-3xl mb-5">{td.questions_and_answers}</h2>
+          <dl className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6">
+            {faqs.map((faq, i) => (
+              <div key={i}>
+                <dt className="font-display text-base font-semibold">{faq.question}</dt>
+                <dd className="text-sm leading-relaxed text-muted mt-1 whitespace-pre-line">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       )}
 
       {/* RELATED */}

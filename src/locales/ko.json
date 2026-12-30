@@ -260,7 +260,13 @@
     "you_may_also_like": "이런 여행도 좋아하실 거예요",
     "view_all_tours": "모든 투어 보기 →",
     "best_season_label": "최적의 계절",
-    "difficulty_label": "난이도"
+    "difficulty_label": "난이도",
+    "questions_and_answers": "자주 묻는 질문",
+    "faq_general": [
+      { "question": "비용은 얼마인가요?", "answer": "1인당 하루 120달러부터입니다. 1인당 투어 총액은 이 페이지에서 확인하실 수 있습니다." },
+      { "question": "그룹 인원은 몇 명인가요?", "answer": "최대 20명입니다. 이 페이지에 더 적은 인원이 표시되어 있으면 그 인원이 적용됩니다." },
+      { "question": "가이드가 동행하나요?", "answer": "네. 영어 가능 가이드와 운전기사가 함께합니다." }
+    ]
   },
   "categoryPages": {
     "all_tours": "전체 투어",
