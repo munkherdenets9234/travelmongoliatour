@@ -24,6 +24,10 @@ const STATIC_ROUTES = [
   ...CATEGORY_SLUGS.map((slug) => `/tours/category/${slug}`),
 ]
 
+// Built per request: the copy made at deploy was not refreshed on Vercel, so new tour translations
+// never appeared. The backend data is still cached for 5 minutes.
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [tours, mnTours, koTours, articles, partners] = await Promise.all([
     getAllTours(defaultLocale),
