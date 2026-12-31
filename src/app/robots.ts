@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: '*', allow: '/' },
-      // Meta AI-training crawler: heavy crawl, drives up transfer cost.
-      { userAgent: 'meta-externalagent', disallow: '/' },
+      // Meta AI-training and AI-search crawlers: heavy crawl, drives up transfer cost.
+      { userAgent: ['meta-externalagent', 'meta-webindexer'], disallow: '/' },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
   }
